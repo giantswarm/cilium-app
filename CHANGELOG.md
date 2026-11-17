@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Allow DNS egress in the Hubble Relay, Hubble UI and certificate generation network policies, needed where the API server is reached by a DNS name before other policies are installed.
+### Changed
+
+- The E2E connectivity test also creates a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the test pods are excepted from the CEL (ValidatingPolicy) versions of the policies too.
 
 ## [1.9.0] - 2026-11-27
 
