@@ -1,9 +1,9 @@
 diff --git a/helm/cilium/templates/hubble/tls-cronjob/networkpolicy.yaml b/helm/cilium/templates/hubble/tls-cronjob/networkpolicy.yaml
 new file mode 100644
-index 0000000..ad3f1f2
+index 0000000..d1e5cac
 --- /dev/null
 +++ b/helm/cilium/templates/hubble/tls-cronjob/networkpolicy.yaml
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,41 @@
 +{{- if and .Values.hubble.enabled .Values.hubble.tls.enabled .Values.hubble.tls.auto.enabled (eq .Values.hubble.tls.auto.method "cronJob") }}
 +---
 +apiVersion: networking.k8s.io/v1
@@ -32,5 +32,16 @@ index 0000000..ad3f1f2
 +        - port: 443
 +          protocol: TCP
 +        - port: 6443
++          protocol: TCP
++    # Cluster DNS. The API server can be a DNS name (AKS), and the
++    # network-policies app is not there yet while the CNI installs.
++    - ports:
++        - port: 53
++          protocol: UDP
++        - port: 53
++          protocol: TCP
++        - port: 1053
++          protocol: UDP
++        - port: 1053
 +          protocol: TCP
 +{{- end }}

@@ -1,9 +1,9 @@
 diff --git a/helm/cilium/templates/hubble-ui/networkpolicy.yaml b/helm/cilium/templates/hubble-ui/networkpolicy.yaml
 new file mode 100644
-index 0000000..f5cd373
+index 0000000..868990b
 --- /dev/null
 +++ b/helm/cilium/templates/hubble-ui/networkpolicy.yaml
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,58 @@
 +{{- if .Values.hubble.enabled }}
 +apiVersion: networking.k8s.io/v1
 +kind: NetworkPolicy
@@ -49,5 +49,16 @@ index 0000000..f5cd373
 +              k8s-app: hubble-relay
 +      ports:
 +        - port: {{ include "hubble-relay.config.listenPort" . }}
++          protocol: TCP
++    # Cluster DNS. The API server can be a DNS name (AKS), and the
++    # network-policies app is not there yet while the CNI installs.
++    - ports:
++        - port: 53
++          protocol: UDP
++        - port: 53
++          protocol: TCP
++        - port: 1053
++          protocol: UDP
++        - port: 1053
 +          protocol: TCP
 +{{- end }}

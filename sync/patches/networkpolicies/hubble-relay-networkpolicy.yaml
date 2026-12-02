@@ -44,4 +44,15 @@ spec:
     - ports:
         - port: {{ .Values.hubble.peerService.targetPort }}
           protocol: TCP
+    # Cluster DNS. The API server can be a DNS name (AKS), and the
+    # network-policies app is not there yet while the CNI installs.
+    - ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+        - port: 1053
+          protocol: UDP
+        - port: 1053
+          protocol: TCP
 {{- end }}
