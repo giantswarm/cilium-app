@@ -142,7 +142,6 @@ func NewCEL() *unstructured.Unstructured {
 				{"name": "disallow-host-ports", "kind": "ValidatingPolicy"},
 				{"name": "disallow-host-path", "kind": "ValidatingPolicy"},
 				{"name": "disallow-privilege-escalation", "kind": "ValidatingPolicy"},
-				{"name": "disallow-run-as-nonroot", "kind": "ValidatingPolicy"},
 				{"name": "require-run-as-nonroot", "kind": "ValidatingPolicy"},
 				{"name": "restrict-seccomp", "kind": "ValidatingPolicy"},
 				{"name": "restrict-seccomp-strict", "kind": "ValidatingPolicy"},
